@@ -1,0 +1,43 @@
+# --- Secrets (never commit) ---------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python packages and caches ---------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Django -------------------------------------------------------------------------
+staticfiles/
+media/
+
+# --- Local databases and backups -------------------------------------------------
+*.sqlite3
+*.sqlite3-journal
+*.sql
+*.dump
+
+# --- Logs ---------------------------------------------------------------------------
+*.log
+logs/
+
+# --- Claude / editors / OS --------------------------------------------------------
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

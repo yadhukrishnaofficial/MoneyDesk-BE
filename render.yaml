@@ -1,0 +1,39 @@
+# Render Blueprint for the MoneyDesk API (this repository = the backend folder).
+# The database is Neon: paste its connection string as DATABASE_URL when Render asks.
+#
+# After the first deploy, check the real URLs in the Render dashboard. If Render added a
+# suffix (e.g. moneydesk-api-x7k2.onrender.com), update the three host/origin values below
+# and the /api/* route in the frontend repository's render.yaml.
+
+services:
+  - type: web
+    name: moneydesk-api
+    runtime: python
+    plan: free # change to "starter" (~$7/month) so it never sleeps
+    region: singapore
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --no-input &&
+      python manage.py migrate --no-input
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # paste your Neon connection string when Render asks
+      - key: DB_SSL_REQUIRE
+        value: "true"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: moneydesk-api.onrender.com,moneydesk.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://moneydesk.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://moneydesk.onrender.com
+      - key: COOKIE_SAMESITE
+        value: Lax
+      - key: APP_TIME_ZONE
+        value: Asia/Kolkata

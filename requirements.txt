@@ -1,0 +1,14 @@
+asgiref==3.13.0
+dj-database-url==3.1.2
+Django==5.2.20
+django-cors-headers==4.9.0
+djangorestframework==3.18.3
+djangorestframework-camel-case==1.4.2
+gunicorn==27.0.1
+psycopg==3.3.10
+psycopg-binary==3.3.10
+python-dotenv==1.2.4
+sqlparse==0.6.1
+typing_extensions==4.16.0
+tzdata==2026.6
+whitenoise==6.12.0
