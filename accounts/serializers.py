@@ -1,16 +1,24 @@
 from django.contrib.auth import password_validation
 from rest_framework import serializers
 
+from usage.permissions import can_view_stats
+
 from .models import GUEST_EMAIL_DOMAIN, Preferences, User
 
 SUPPORTED_CURRENCIES = ["INR", "USD", "EUR", "GBP", "AED"]
 
 
 class UserSerializer(serializers.ModelSerializer):
+    # True for the app owner: shows the usage stats page.
+    can_view_stats = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ["id", "first_name", "last_name", "email", "is_guest"]
-        read_only_fields = ["id", "is_guest"]
+        fields = ["id", "first_name", "last_name", "email", "is_guest", "can_view_stats"]
+        read_only_fields = ["id", "is_guest", "can_view_stats"]
+
+    def get_can_view_stats(self, obj):
+        return can_view_stats(obj)
         extra_kwargs = {"first_name": {"required": True, "allow_blank": False, "max_length": 40}}
 
     def to_representation(self, instance):

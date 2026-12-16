@@ -37,3 +37,6 @@ services:
         value: Lax
       - key: APP_TIME_ZONE
         value: Asia/Kolkata
+      # Your account's email: lets you open the in-app Usage stats page (comma separate several).
+      - key: STATS_ADMIN_EMAILS
+        sync: false

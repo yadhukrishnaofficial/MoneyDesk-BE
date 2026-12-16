@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "finance",
+    "usage",
 ]
 
 MIDDLEWARE = [
@@ -61,6 +62,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Records which days each signed-in user used the app (dates only; see usage/models.py).
+    "usage.middleware.ActivityMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # camelCase query parameters (?pageSize=) → snake_case for views.
@@ -163,6 +166,7 @@ REST_FRAMEWORK = {
         "auth": os.environ.get("AUTH_THROTTLE_RATE", "10/min"),
         # Each guest is a database user; cap how many one address can create.
         "guest": os.environ.get("GUEST_THROTTLE_RATE", "20/hour"),
+        "feedback": os.environ.get("FEEDBACK_THROTTLE_RATE", "10/hour"),
     },
 }
 
@@ -177,3 +181,8 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
 }
+
+# --- Usage stats ----------------------------------------------------------------
+# Emails (comma separated) of the people who may open the in-app usage stats page, in addition to
+# Django staff users. Usually just the app owner.
+STATS_ADMIN_EMAILS = [email.lower() for email in env_list("STATS_ADMIN_EMAILS")]

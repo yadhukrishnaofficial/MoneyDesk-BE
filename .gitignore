@@ -41,3 +41,6 @@ CLAUDE.local.md
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Database backups (contain every user's data) ------------------------------
+backups/
